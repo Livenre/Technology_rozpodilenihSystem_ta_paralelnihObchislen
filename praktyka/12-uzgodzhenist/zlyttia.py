@@ -9,13 +9,14 @@
 
 
 def obyednaty(mia, chuzha):
-    """останній запис виграє (LWW) — за часом репліки, при рівності — за іменем
-
-    mia — версія цієї репліки (або None, якщо ключа ще немає), chuzha — версія сусіда.
-    Повертає версію, яка лишиться на репліці.
-    """
+    """злиття множин записів за id (без втрат); для не-списків — LWW"""
     if mia is None:
         return chuzha
     if chuzha is None:
         return mia
+    if isinstance(mia["znach"], list) and isinstance(chuzha["znach"], list):
+        za_id = {z["id"]: z for z in mia["znach"] + chuzha["znach"]}
+        novisha = max(mia, chuzha, key=lambda v: (v["ts"], v["vuzol"]))
+        spysok = sorted(za_id.values(), key=lambda z: (z["tekst"], z["id"]))
+        return {"znach": spysok, "ts": novisha["ts"], "vuzol": novisha["vuzol"]}
     return max(mia, chuzha, key=lambda v: (v["ts"], v["vuzol"]))
