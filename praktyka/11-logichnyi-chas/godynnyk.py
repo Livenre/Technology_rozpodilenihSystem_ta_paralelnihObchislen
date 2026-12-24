@@ -16,15 +16,15 @@ class Lamport:
         self.L = 0
 
     def vlasna_podiya(self):
-        # TODO крок 1: правило 1
+        self.L += 1
         return self.L
 
     def pered_nadsylanniam(self):
-        # TODO крок 1: відправлення — теж подія
+        self.L += 1
         return self.L
 
     def pislia_otrymannia(self, Lm):
-        # TODO крок 1: правило 3
+        self.L = max(self.L, Lm) + 1
         return self.L
 
 
